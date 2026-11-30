@@ -22,51 +22,43 @@ watts.
 For a simple material with constant specific heat, the sensible enthalpy
 difference is approximately
 
-```math
-\Delta h = c_p \Delta T,
-```
+Δh = cₚ ΔT
 
-where $c_p$ is specific heat capacity in $\mathrm{J/(kg\,K)}$. The specific
-enthalpy is energy per unit mass in $\mathrm{J/kg}$. For a simple compressible
-substance, enthalpy is $h=e+p/\rho$, where $e$ is internal energy per unit
+where cₚ is specific heat capacity in J/(kg·K). The specific
+enthalpy is energy per unit mass in J/kg. For a simple compressible
+substance, enthalpy is h = e + p/ρ, where e is internal energy per unit
 mass. The case's `sensibleEnthalpy` model uses enthalpy relative to a
 reference state; the arbitrary reference does not change the temperature
 differences or heat rates of interest.
 
 For an ideal gas,
 
-```math
-p = \rho R T,\qquad h \simeq c_p T,\qquad c_p-c_v=R,
-```
+p = ρRT; h ≈ cₚT; cₚ − cᵥ = R
 
-where $R$ is the gas-specific constant and $c_v$ is specific heat at constant
+where R is the gas-specific constant and cᵥ is specific heat at constant
 volume. The air dictionary uses the `perfectGas` equation of state, constant
-$c_p$, constant dynamic viscosity, and a specified Prandtl number. The solids
+cₚ, constant dynamic viscosity, and a specified Prandtl number. The solids
 use constant density, heat capacity, and isotropic conductivity.
 
 ### 1.2 Three heat-transfer mechanisms
 
 **Conduction** transports energy through a material. Fourier's law is
 
-```math
-\mathbf{q}'' = -k\nabla T,
-```
+q″ = −k∇T
 
-where $\mathbf{q}''$ is heat flux in $\mathrm{W/m^2}$ and $k$ is thermal
-conductivity in $\mathrm{W/(m\,K)}$. The minus sign means heat flows down the
+where q″ is heat flux in W/m² and k is thermal
+conductivity in W/(m·K). The minus sign means heat flows down the
 temperature gradient.
 
 **Convection** is energy carried by moving fluid, together with conduction
 through the fluid next to a surface. Newton's cooling law is a useful
 engineering summary,
 
-```math
-\dot Q = h_c A (T_s-T_\infty),
-```
+Q̇ = h꜀ A (Tₛ − T∞)
 
-where $h_c$ is a convection coefficient, $A$ is area, and $T_s$ and
-$T_\infty$ are the surface and reference-fluid temperatures. In a resolved
-CHT calculation, $h_c$ is not prescribed: it can be estimated afterward from
+where h꜀ is a convection coefficient, A is area, and Tₛ and
+T∞ are the surface and reference-fluid temperatures. In a resolved
+CHT calculation, h꜀ is not prescribed: it can be estimated afterward from
 the computed surface heat rate and a clearly stated temperature difference.
 
 **Radiation** transfers energy by electromagnetic emission. It is excluded
@@ -74,8 +66,8 @@ from this case; the coupled temperature boundaries specify no radiative heat
 flux. This omission can matter for warm, exposed heatsinks.
 
 For a one-dimensional, constant-area layer, conduction resistance is
-$R_{\mathrm{cond}}=L/(kA)$; a convection resistance is
-$R_{\mathrm{conv}}=1/(h_cA)$. Resistances in series can give a useful
+Rcond = L/(kA); a convection resistance is
+Rconv = 1/(h꜀A). Resistances in series can give a useful
 hand-calculation check, but a finned three-dimensional board has parallel and
 spreading paths that a simple series network cannot fully represent.
 
@@ -85,27 +77,18 @@ spreading paths that a simple series network cannot fully represent.
 
 Conservation of mass for a compressible fluid is
 
-```math
-\frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\mathbf{u})=0.
-```
+∂ρ/∂t + ∇·(ρ**u**) = 0
 
 The Newtonian-fluid momentum balance is
 
-```math
-\frac{\partial(\rho\mathbf{u})}{\partial t}
-+\nabla\cdot(\rho\mathbf{u}\mathbf{u})
-=-\nabla p+\nabla\cdot\boldsymbol{\tau}+\rho\mathbf{g},
-```
+∂(ρ**u**)/∂t + ∇·(ρ**u**⊗**u**) = −∇p + ∇·τ + ρ**g**
 
-where $\mathbf{u}$ is velocity, $p$ is thermodynamic pressure, and
-$\mathbf{g}$ is gravitational acceleration. For a laminar Newtonian fluid,
+where **u** is velocity, p is thermodynamic pressure, and
+**g** is gravitational acceleration. For a laminar Newtonian fluid,
 
-```math
-\boldsymbol{\tau}=\mu\left[\nabla\mathbf{u}+(\nabla\mathbf{u})^T
--\frac{2}{3}(\nabla\cdot\mathbf{u})\mathbf{I}\right],
-```
+τ = μ[∇**u** + (∇**u**)ᵀ − (2/3)(∇·**u**)I]
 
-with dynamic viscosity $\mu$ and identity tensor $\mathbf{I}$. These are
+with dynamic viscosity μ and identity tensor I. These are
 continuum conservation equations; their finite-volume discretization and the
 solver's pressure correction are discussed in Section 5.
 
@@ -113,21 +96,17 @@ solver's pressure correction are discussed in Section 5.
 
 In this case the air density follows the ideal-gas relation
 
-```math
-\rho = \frac{p}{RT}.
-```
+ρ = p/(RT)
 
 At low Mach number, temperature-driven density variation affects buoyancy far
 more than it affects the local inertia. A common approximation is Boussinesq:
 
-```math
-\rho \simeq \rho_0\left[1-\beta(T-T_0)\right],
-```
+ρ ≈ ρ₀[1 − β(T − T₀)]
 
-where $\rho_0$ is density at reference temperature $T_0$ and $\beta$ is the
+where ρ₀ is density at reference temperature T₀ and β is the
 volumetric thermal-expansion coefficient. After removing the reference
 hydrostatic contribution, the remaining buoyancy force is approximately
-$-\rho_0\beta(T-T_0)\mathbf{g}$ (with sign set by the gravity convention).
+−ρ₀β(T − T₀)**g** (with sign set by the gravity convention).
 Boussinesq is appropriate when relative density variations are small. It is
 an explanation of a widely used low-Mach model, **not** the equation of state
 selected by this case.
@@ -135,11 +114,9 @@ selected by this case.
 The case selects `perfectGas`, so temperature and pressure determine density.
 It also uses `p_rgh`, the reduced pressure variable
 
-```math
-p_{rgh}=p-\rho gh,
-```
+p_rgh = p − ρgh
 
-where $gh$ denotes the signed gravitational potential per unit mass relative
+where gh denotes the signed gravitational potential per unit mass relative
 to the solver's reference. Thus `p_rgh` is not the thermodynamic pressure
 itself. The solver reconstructs thermodynamic pressure for the equation of
 state. The `pRefCell` and `pRefValue` entries remove the pressure null space
@@ -150,17 +127,10 @@ outlet pressure boundary condition.
 
 For a single-phase fluid, one useful sensible-enthalpy statement is
 
-```math
-\frac{\partial(\rho h)}{\partial t}
-+\nabla\cdot(\rho\mathbf{u}h)
-=\frac{\partial p}{\partial t}
-+\mathbf{u}\cdot\nabla p
-+\nabla\cdot(k_f\nabla T)
-+\Phi+\dot q_v,
-```
+∂(ρh)/∂t + ∇·(ρ**u**h) = ∂p/∂t + **u**·∇p + ∇·(k_f∇T) + Φ + q̇ᵥ
 
-where $h$ is specific enthalpy, $k_f$ is fluid conductivity, $\Phi$ is
-viscous dissipation, and $\dot q_v$ is a volumetric heat source. The pressure
+where h is specific enthalpy, k_f is fluid conductivity, Φ is
+viscous dissipation, and q̇ᵥ is a volumetric heat source. The pressure
 terms are pressure work. At low speeds they are often small, and the
 viscous-dissipation term is usually negligible for electronics cooling, but
 they belong to the general enthalpy balance. Turbulent models, when used,
@@ -174,20 +144,15 @@ low-speed schematic.
 
 For a stationary solid with constant properties, the energy equation is
 
-```math
-\rho_s c_{p,s}\frac{\partial T}{\partial t}
-=\nabla\cdot(k_s\nabla T)+\dot q'''.
-```
+ρₛcₚ,ₛ ∂T/∂t = ∇·(kₛ∇T) + q‴
 
-Here $\rho_s$ is solid density, $c_{p,s}$ is solid heat capacity, $k_s$ is
-solid conductivity, and $\dot q'''$ is heat generation per unit volume in
-$\mathrm{W/m^3}$. At steady state the storage term vanishes:
+Here ρₛ is solid density, cₚ,ₛ is solid heat capacity, kₛ is
+solid conductivity, and q‴ is heat generation per unit volume in
+W/m³. At steady state the storage term vanishes:
 
-```math
-\nabla\cdot(k_s\nabla T)+\dot q'''=0.
-```
+∇·(kₛ∇T) + q‴ = 0
 
-For uniform heating of volume $V$, $\dot q'''=P/V$. In this case the
+For uniform heating of volume V, q‴ = P/V. In this case the
 `scalarSemiImplicitSource` adds 35 W to field `h` over cell zone `cpu`, using
 `volumeMode absolute`; it is an integrated power, not a power density. The
 source definition is in
@@ -198,13 +163,9 @@ source definition is in
 For a perfectly bonded interface with no thermal contact resistance,
 temperature and normal heat flux are continuous:
 
-```math
-T_s=T_f,\qquad
--k_s\nabla T_s\cdot\mathbf{n}
-=-k_f\nabla T_f\cdot\mathbf{n}.
-```
+Tₛ = T_f; −kₛ∇Tₛ·n = −k_f∇T_f·n
 
-The same interface normal $\mathbf{n}$ is used on both sides in this
+The same interface normal n is used on both sides in this
 equation. The coupled temperature boundary conditions exchange heat between
 the neighboring region meshes. The case couples air to PCB, CPU, and
 aluminium, and also couples the solid regions to each other. Any solder,
@@ -222,19 +183,14 @@ are no-slip on the air side.
 The following dimensionless groups help judge the flow and compare
 correlations:
 
-```math
-\mathrm{Pr}=\frac{\nu}{\alpha}
-=\frac{\mu c_p}{k_f},\qquad
-\mathrm{Ra}_L=\frac{g\beta\Delta T L^3}{\nu\alpha},\qquad
-\mathrm{Nu}_L=\frac{h_cL}{k_f}.
-```
+Pr = ν/α = μcₚ/k_f; Ra_L = gβΔTL³/(να); Nu_L = h꜀L/k_f
 
-Here $\nu=\mu/\rho$ is kinematic viscosity, $\alpha=k_f/(\rho c_p)$ is
-thermal diffusivity, $L$ is a characteristic length, and $\Delta T$ is a
+Here ν = μ/ρ is kinematic viscosity, α = k_f/(ρcₚ) is
+thermal diffusivity, L is a characteristic length, and ΔT is a
 stated temperature difference. The Prandtl number compares momentum and
 thermal diffusion; Rayleigh number indicates the relative strength of
 buoyancy to viscous and thermal diffusion; Nusselt number compares convection
-with conduction across the chosen length scale. Correlations for $\mathrm{Nu}$
+with conduction across the chosen length scale. Correlations for Nu
 depend on geometry, orientation, and flow regime, so they are checks rather
 than replacements for the resolved case.
 
@@ -251,7 +207,7 @@ The model consists of:
   heatsink, declared in
   [`case/constant/regionProperties`](../case/constant/regionProperties).
 - **Air:** `heRhoThermo`, `perfectGas`, sensible enthalpy, laminar flow,
-  constant transport properties, and gravity $(0,0,-9.81)\ \mathrm{m/s^2}$.
+  constant transport properties, and gravity (0, 0, −9.81) m/s².
   See [`case/constant/domain0/thermophysicalProperties`](../case/constant/domain0/thermophysicalProperties)
   and [`case/constant/domain0/turbulenceProperties`](../case/constant/domain0/turbulenceProperties).
 - **Solids:** `heSolidThermo`, constant isotropic conductivity, constant
@@ -338,20 +294,14 @@ heatsink-base temperature; they are not volume maxima.
 
 For a specified heat path,
 
-```math
-R_{\mathrm{th}}=\frac{T_{\mathrm{hot}}-T_{\mathrm{reference}}}{\dot Q}
-\quad [\mathrm{K/W}].
-```
+Rth = (T_hot − T_reference)/Q̇ [K/W]
 
 Always state the temperature measure and the heat rate. A peak cell
 temperature, volume average, area average, and package junction temperature
 are different quantities. For an approximate CPU-to-ambient system metric,
 using the CPU peak and nominal 300 K ambient,
 
-```math
-R_{\mathrm{CPU-ambient}}\simeq
-\frac{T_{\mathrm{CPU,max}}-300\ \mathrm{K}}{35\ \mathrm{W}}.
-```
+R_CPU-ambient ≈ (T_CPU,max − 300 K)/(35 W)
 
 This is a system-level metric, not a single material resistance. The probe
 histories are useful for tracking iteration stability, but use region-aware
@@ -362,10 +312,7 @@ At a converged steady state, the net heat leaving the model should balance
 the applied 35 W (subject to numerical error). Report the relative imbalance
 as
 
-```math
-\epsilon_Q=\frac{\left|Q_{\mathrm{in}}-Q_{\mathrm{out}}\right|}
-{Q_{\mathrm{in}}}.
-```
+ε_Q = |Q_in − Q_out|/Q_in
 
 Include every heat-rejection boundary and use consistent outward-normal sign
 conventions. An imbalance can indicate incomplete convergence, incorrect
@@ -412,7 +359,7 @@ topic to an implemented setting.
    Transfer](https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/).
    Use correlations only when geometry and regime assumptions match.
 3. **Natural convection and dimensionless groups:** derive and interpret
-   $\mathrm{Pr}$, $\mathrm{Ra}$, and $\mathrm{Nu}$ before selecting a
+   Pr, Ra, and Nu before selecting a
    correlation. Compare the correlation's boundary conditions and geometry
    with the enclosed, finned PCB case.
 4. **Finite volume and OpenFOAM:** use the
