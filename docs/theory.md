@@ -22,7 +22,7 @@ watts.
 For a simple material with constant specific heat, the sensible enthalpy
 difference is approximately
 
-Δh = cₚ ΔT
+> **Δh = cₚ ΔT**
 
 where cₚ is specific heat capacity in J/(kg·K). The specific
 enthalpy is energy per unit mass in J/kg. For a simple compressible
@@ -33,7 +33,7 @@ differences or heat rates of interest.
 
 For an ideal gas,
 
-p = ρRT; h ≈ cₚT; cₚ − cᵥ = R
+> **p = ρRT; h ≈ cₚT; cₚ − cᵥ = R**
 
 where R is the gas-specific constant and cᵥ is specific heat at constant
 volume. The air dictionary uses the `perfectGas` equation of state, constant
@@ -44,7 +44,7 @@ use constant density, heat capacity, and isotropic conductivity.
 
 **Conduction** transports energy through a material. Fourier's law is
 
-q″ = −k∇T
+> **q″ = −k∇T**
 
 where q″ is heat flux in W/m² and k is thermal
 conductivity in W/(m·K). The minus sign means heat flows down the
@@ -54,7 +54,7 @@ temperature gradient.
 through the fluid next to a surface. Newton's cooling law is a useful
 engineering summary,
 
-Q̇ = h꜀ A (Tₛ − T∞)
+> **Q̇ = h꜀ A (Tₛ − T∞)**
 
 where h꜀ is a convection coefficient, A is area, and Tₛ and
 T∞ are the surface and reference-fluid temperatures. In a resolved
@@ -77,16 +77,16 @@ spreading paths that a simple series network cannot fully represent.
 
 Conservation of mass for a compressible fluid is
 
-∂ρ/∂t + ∇·(ρ**u**) = 0
+> **∂ρ/∂t + ∇·(ρu) = 0**
 
 The Newtonian-fluid momentum balance is
 
-∂(ρ**u**)/∂t + ∇·(ρ**u**⊗**u**) = −∇p + ∇·τ + ρ**g**
+> **∂(ρu)/∂t + ∇·(ρu ⊗ u) = −∇p + ∇·τ + ρg**
 
 where **u** is velocity, p is thermodynamic pressure, and
 **g** is gravitational acceleration. For a laminar Newtonian fluid,
 
-τ = μ[∇**u** + (∇**u**)ᵀ − (2/3)(∇·**u**)I]
+> **τ = μ[∇u + (∇u)ᵀ − (2/3)(∇·u)I]**
 
 with dynamic viscosity μ and identity tensor I. These are
 continuum conservation equations; their finite-volume discretization and the
@@ -96,12 +96,12 @@ solver's pressure correction are discussed in Section 5.
 
 In this case the air density follows the ideal-gas relation
 
-ρ = p/(RT)
+> **ρ = p/(RT)**
 
 At low Mach number, temperature-driven density variation affects buoyancy far
 more than it affects the local inertia. A common approximation is Boussinesq:
 
-ρ ≈ ρ₀[1 − β(T − T₀)]
+> **ρ ≈ ρ₀[1 − β(T − T₀)]**
 
 where ρ₀ is density at reference temperature T₀ and β is the
 volumetric thermal-expansion coefficient. After removing the reference
@@ -114,7 +114,7 @@ selected by this case.
 The case selects `perfectGas`, so temperature and pressure determine density.
 It also uses `p_rgh`, the reduced pressure variable
 
-p_rgh = p − ρgh
+> **p_rgh = p − ρgh**
 
 where gh denotes the signed gravitational potential per unit mass relative
 to the solver's reference. Thus `p_rgh` is not the thermodynamic pressure
@@ -127,7 +127,7 @@ outlet pressure boundary condition.
 
 For a single-phase fluid, one useful sensible-enthalpy statement is
 
-∂(ρh)/∂t + ∇·(ρ**u**h) = ∂p/∂t + **u**·∇p + ∇·(k_f∇T) + Φ + q̇ᵥ
+> **∂(ρh)/∂t + ∇·(ρuh) = ∂p/∂t + u·∇p + ∇·(k_f∇T) + Φ + q̇ᵥ**
 
 where h is specific enthalpy, k_f is fluid conductivity, Φ is
 viscous dissipation, and q̇ᵥ is a volumetric heat source. The pressure
@@ -144,13 +144,13 @@ low-speed schematic.
 
 For a stationary solid with constant properties, the energy equation is
 
-ρₛcₚ,ₛ ∂T/∂t = ∇·(kₛ∇T) + q‴
+> **ρₛcₚ,ₛ ∂T/∂t = ∇·(kₛ∇T) + q‴**
 
 Here ρₛ is solid density, cₚ,ₛ is solid heat capacity, kₛ is
 solid conductivity, and q‴ is heat generation per unit volume in
 W/m³. At steady state the storage term vanishes:
 
-∇·(kₛ∇T) + q‴ = 0
+> **∇·(kₛ∇T) + q‴ = 0**
 
 For uniform heating of volume V, q‴ = P/V. In this case the
 `scalarSemiImplicitSource` adds 35 W to field `h` over cell zone `cpu`, using
@@ -163,7 +163,7 @@ source definition is in
 For a perfectly bonded interface with no thermal contact resistance,
 temperature and normal heat flux are continuous:
 
-Tₛ = T_f; −kₛ∇Tₛ·n = −k_f∇T_f·n
+> **Tₛ = T_f; −kₛ∇Tₛ·n = −k_f∇T_f·n**
 
 The same interface normal n is used on both sides in this
 equation. The coupled temperature boundary conditions exchange heat between
@@ -183,7 +183,7 @@ are no-slip on the air side.
 The following dimensionless groups help judge the flow and compare
 correlations:
 
-Pr = ν/α = μcₚ/k_f; Ra_L = gβΔTL³/(να); Nu_L = h꜀L/k_f
+> **Pr = ν/α = μcₚ/k_f; Ra_L = gβΔTL³/(να); Nu_L = h꜀L/k_f**
 
 Here ν = μ/ρ is kinematic viscosity, α = k_f/(ρcₚ) is
 thermal diffusivity, L is a characteristic length, and ΔT is a
@@ -294,14 +294,14 @@ heatsink-base temperature; they are not volume maxima.
 
 For a specified heat path,
 
-Rth = (T_hot − T_reference)/Q̇ [K/W]
+> **Rth = (T_hot − T_reference)/Q̇ [K/W]**
 
 Always state the temperature measure and the heat rate. A peak cell
 temperature, volume average, area average, and package junction temperature
 are different quantities. For an approximate CPU-to-ambient system metric,
 using the CPU peak and nominal 300 K ambient,
 
-R_CPU-ambient ≈ (T_CPU,max − 300 K)/(35 W)
+> **R_CPU-ambient ≈ (T_CPU,max − 300 K)/(35 W)**
 
 This is a system-level metric, not a single material resistance. The probe
 histories are useful for tracking iteration stability, but use region-aware
@@ -312,7 +312,7 @@ At a converged steady state, the net heat leaving the model should balance
 the applied 35 W (subject to numerical error). Report the relative imbalance
 as
 
-ε_Q = |Q_in − Q_out|/Q_in
+> **ε_Q = |Q_in − Q_out|/Q_in**
 
 Include every heat-rejection boundary and use consistent outward-normal sign
 conventions. An imbalance can indicate incomplete convergence, incorrect
