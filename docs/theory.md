@@ -23,9 +23,9 @@ watts.
 For a simple material with constant specific heat, the sensible enthalpy
 difference is approximately
 
-$$
+```math
 \Delta h = c_p \Delta T,
-$$
+```
 
 where $c_p$ is specific heat capacity in $\mathrm{J/(kg\,K)}$. The specific
 enthalpy is energy per unit mass in $\mathrm{J/kg}$. For a simple compressible
@@ -36,9 +36,9 @@ differences or heat rates of interest.
 
 For an ideal gas,
 
-$$
+```math
 p = \rho R T,\qquad h \simeq c_p T,\qquad c_p-c_v=R,
-$$
+```
 
 where $R$ is the gas-specific constant and $c_v$ is specific heat at constant
 volume. The air dictionary uses the `perfectGas` equation of state, constant
@@ -49,9 +49,9 @@ use constant density, heat capacity, and isotropic conductivity.
 
 **Conduction** transports energy through a material. Fourier's law is
 
-$$
+```math
 \mathbf{q}'' = -k\nabla T,
-$$
+```
 
 where $\mathbf{q}''$ is heat flux in $\mathrm{W/m^2}$ and $k$ is thermal
 conductivity in $\mathrm{W/(m\,K)}$. The minus sign means heat flows down the
@@ -61,9 +61,9 @@ temperature gradient.
 through the fluid next to a surface. Newton's cooling law is a useful
 engineering summary,
 
-$$
+```math
 \dot Q = h_c A (T_s-T_\infty),
-$$
+```
 
 where $h_c$ is a convection coefficient, $A$ is area, and $T_s$ and
 $T_\infty$ are the surface and reference-fluid temperatures. In a resolved
@@ -86,25 +86,25 @@ spreading paths that a simple series network cannot fully represent.
 
 Conservation of mass for a compressible fluid is
 
-$$
+```math
 \frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\mathbf{u})=0.
-$$
+```
 
 The Newtonian-fluid momentum balance is
 
-$$
+```math
 \frac{\partial(\rho\mathbf{u})}{\partial t}
 +\nabla\cdot(\rho\mathbf{u}\mathbf{u})
 =-\nabla p+\nabla\cdot\boldsymbol{\tau}+\rho\mathbf{g},
-$$
+```
 
 where $\mathbf{u}$ is velocity, $p$ is thermodynamic pressure, and
 $\mathbf{g}$ is gravitational acceleration. For a laminar Newtonian fluid,
 
-$$
+```math
 \boldsymbol{\tau}=\mu\left[\nabla\mathbf{u}+(\nabla\mathbf{u})^T
 -\frac{2}{3}(\nabla\cdot\mathbf{u})\mathbf{I}\right],
-$$
+```
 
 with dynamic viscosity $\mu$ and identity tensor $\mathbf{I}$. These are
 continuum conservation equations; their finite-volume discretization and the
@@ -114,16 +114,16 @@ solver's pressure correction are discussed in Section 5.
 
 In this case the air density follows the ideal-gas relation
 
-$$
+```math
 \rho = \frac{p}{RT}.
-$$
+```
 
 At low Mach number, temperature-driven density variation affects buoyancy far
 more than it affects the local inertia. A common approximation is Boussinesq:
 
-$$
+```math
 \rho \simeq \rho_0\left[1-\beta(T-T_0)\right],
-$$
+```
 
 where $\rho_0$ is density at reference temperature $T_0$ and $\beta$ is the
 volumetric thermal-expansion coefficient. After removing the reference
@@ -136,9 +136,9 @@ selected by this case.
 The case selects `perfectGas`, so temperature and pressure determine density.
 It also uses `p_rgh`, the reduced pressure variable
 
-$$
+```math
 p_{rgh}=p-\rho gh,
-$$
+```
 
 where $gh$ denotes the signed gravitational potential per unit mass relative
 to the solver's reference. Thus `p_rgh` is not the thermodynamic pressure
@@ -151,14 +151,14 @@ outlet pressure boundary condition.
 
 For a single-phase fluid, one useful sensible-enthalpy statement is
 
-$$
+```math
 \frac{\partial(\rho h)}{\partial t}
 +\nabla\cdot(\rho\mathbf{u}h)
 =\frac{\partial p}{\partial t}
 +\mathbf{u}\cdot\nabla p
 +\nabla\cdot(k_f\nabla T)
 +\Phi+\dot q_v,
-$$
+```
 
 where $h$ is specific enthalpy, $k_f$ is fluid conductivity, $\Phi$ is
 viscous dissipation, and $\dot q_v$ is a volumetric heat source. The pressure
@@ -175,18 +175,18 @@ low-speed schematic.
 
 For a stationary solid with constant properties, the energy equation is
 
-$$
+```math
 \rho_s c_{p,s}\frac{\partial T}{\partial t}
 =\nabla\cdot(k_s\nabla T)+\dot q'''.
-$$
+```
 
 Here $\rho_s$ is solid density, $c_{p,s}$ is solid heat capacity, $k_s$ is
 solid conductivity, and $\dot q'''$ is heat generation per unit volume in
 $\mathrm{W/m^3}$. At steady state the storage term vanishes:
 
-$$
+```math
 \nabla\cdot(k_s\nabla T)+\dot q'''=0.
-$$
+```
 
 For uniform heating of volume $V$, $\dot q'''=P/V$. In this case the
 `scalarSemiImplicitSource` adds 35 W to field `h` over cell zone `cpu`, using
@@ -199,11 +199,11 @@ source definition is in
 For a perfectly bonded interface with no thermal contact resistance,
 temperature and normal heat flux are continuous:
 
-$$
+```math
 T_s=T_f,\qquad
 -k_s\nabla T_s\cdot\mathbf{n}
 =-k_f\nabla T_f\cdot\mathbf{n}.
-$$
+```
 
 The same interface normal $\mathbf{n}$ is used on both sides in this
 equation. The coupled temperature boundary conditions exchange heat between
@@ -223,12 +223,12 @@ are no-slip on the air side.
 The following dimensionless groups help judge the flow and compare
 correlations:
 
-$$
+```math
 \mathrm{Pr}=\frac{\nu}{\alpha}
 =\frac{\mu c_p}{k_f},\qquad
 \mathrm{Ra}_L=\frac{g\beta\Delta T L^3}{\nu\alpha},\qquad
 \mathrm{Nu}_L=\frac{h_cL}{k_f}.
-$$
+```
 
 Here $\nu=\mu/\rho$ is kinematic viscosity, $\alpha=k_f/(\rho c_p)$ is
 thermal diffusivity, $L$ is a characteristic length, and $\Delta T$ is a
@@ -339,20 +339,20 @@ heatsink-base temperature; they are not volume maxima.
 
 For a specified heat path,
 
-$$
+```math
 R_{\mathrm{th}}=\frac{T_{\mathrm{hot}}-T_{\mathrm{reference}}}{\dot Q}
 \quad [\mathrm{K/W}].
-$$
+```
 
 Always state the temperature measure and the heat rate. A peak cell
 temperature, volume average, area average, and package junction temperature
 are different quantities. For an approximate CPU-to-ambient system metric,
 using the CPU peak and nominal 300 K ambient,
 
-$$
+```math
 R_{\mathrm{CPU-ambient}}\simeq
 \frac{T_{\mathrm{CPU,max}}-300\ \mathrm{K}}{35\ \mathrm{W}}.
-$$
+```
 
 This is a system-level metric, not a single material resistance. The probe
 histories are useful for tracking iteration stability, but use region-aware
@@ -363,10 +363,10 @@ At a converged steady state, the net heat leaving the model should balance
 the applied 35 W (subject to numerical error). Report the relative imbalance
 as
 
-$$
+```math
 \epsilon_Q=\frac{\left|Q_{\mathrm{in}}-Q_{\mathrm{out}}\right|}
 {Q_{\mathrm{in}}}.
-$$
+```
 
 Include every heat-rejection boundary and use consistent outward-normal sign
 conventions. An imbalance can indicate incomplete convergence, incorrect
